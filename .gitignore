@@ -1,0 +1,21 @@
+# data & outputs: never commit (size limits + dataset licence)
+data/*
+!data/README.md
+outputs/
+*.parquet
+*.pkl
+*.joblib
+*.pt
+*.bin
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# os / editors
+.DS_Store
+.vscode/
+.idea/
