@@ -12,18 +12,6 @@ Predicting the emotionality (Valence / Arousal) of parliamentary speeches (FR Se
 Ian Bourgin
 Members...
 
-## Quick start (this is also what we run at the code assessment)
-
-```bash
-pip install -r requirements.txt
-# 1. put the HFactory files in data/  (train.csv, test.csv): see data/README.md
-# 2. set column names in src/config.py (from the variable dictionary)
-python -m src.train   --nrows 10000          # preprocessing + training on 10k rows
-python -m src.predict --nrows 10000          # preprocessing + inference -> outputs/submissions/
-```
-
-Full run: drop `--nrows`.
-
 ## Repo layout
 
 ```
