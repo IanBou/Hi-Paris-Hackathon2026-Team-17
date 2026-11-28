@@ -1,9 +1,8 @@
 # Hi!ckathon #7 — AI & Democracy · Team 17
 
-Predicting the emotionality (Valence / Arousal) of parliamentary speeches (FR Senate & Assemblée nationale, US Congress, UK Commons, IT, DE), and using it to answer a societal question.
 
 > This project was built during the **Hi!ckathon #7** organised by Hi! PARIS (IP Paris × HEC Paris).
-> Official Hi!ckathon #7 repository: <ADD LINK TO THE OFFICIAL HI!CKATHON #7 GITHUB REPO>
+
 
 **Live page:** [https://<github-user-or-org>.github.io/<repo-name>/](https://github.com/IanBou/Hi-Paris-Hackathon2026-Team-17/)
 
