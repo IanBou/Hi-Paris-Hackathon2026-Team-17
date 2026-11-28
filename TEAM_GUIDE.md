@@ -11,8 +11,8 @@
 - **Upload files** (figures, PDFs): repo page → *Add file → Upload files*.
 - **HFactory** (where the data and GPUs are): open a terminal in JupyterLab/VS Code and run
   ```bash
-  git clone https://github.com/OWNER/REPO.git
-  cd REPO
+  git clone https://github.com/IanBou/Hi-Paris-Hackathon2026-Team-17.git
+  cd Hi-Paris-Hackathon2026-Team-17
   git config user.name "Your Name"; git config user.email "you@example.com"
   ```
   To push you need a **Personal Access Token** instead of your password:
@@ -21,7 +21,7 @@
 ## Daily commands
 ```bash
 git pull                      # get everyone's changes
-git add notebooks/02_ab_eda.ipynb docs/figures/fig1.png
+git add notebooks/02_ab_eda.ipynb
 git commit -m "EDA: arousal by parliament over time"
 git push
 ```
@@ -30,12 +30,18 @@ If you get a conflict in a file that isn't yours, call the ML lead and don't pan
 
 ## Turn on the website (one time, repo owner)
 Settings → Pages → Source: *Deploy from a branch* → Branch `main`, folder `/docs` → Save.
-After about a minute the site is live at `https://OWNER.github.io/REPO/`.
-(On a free plan, Pages needs a **public** repo. You can make it public close to the deadline.)
+After about a minute the site is live at `https://ianbou.github.io/Hi-Paris-Hackathon2026-Team-17/`.
 
-## Leaderboard etiquette
-Only **10 submissions** for the whole team. Submit only when CV improved, and log each one:
+## Leaderboard
+Metric: **Lin's concordance correlation coefficient (CCC)**, one leaderboard for valence and one for
+arousal. **20 submissions** for the whole team. Files must match `data/y_test_zero.csv` exactly,
+values in [0, 1], **Unix line endings** (the scripts in `src/` already write them correctly).
+Log every submission:
 
-| # | time | model / change | CV RMSE | LB score |
-|---|------|----------------|---------|----------|
-| 1 |      | ridge baseline |         |          |
+| # | file | what it is | valence | arousal |
+|---|------|------------|---------|---------|
+| 1 | submission_blend_no_embeddings_20261128_unix.csv | blend, raw scale (probe 0) | 0.16 | 0.12 |
+| 2 | probes/probe_A.csv | probe: blend, 3x spread | 0.19 | 0.14 |
+| 3 | probes/probe_B.csv | probe: blend, 3x spread, mean +0.05 | 0.14 | 0.17 |
+| 4 | probes/calibrated_lexicon.csv | raw lexicon, calibrated | 0.40 | 0.18 |
+| 5 | probes/calibrated_model.csv | embeddings model, calibrated | 0.40 | 0.17 |
