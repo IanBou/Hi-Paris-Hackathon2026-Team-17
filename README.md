@@ -6,7 +6,7 @@ training labels** (the challenge is unsupervised), scored by Lin's concordance c
 coefficient (CCC).
 
 > This project was built during the **Hi!ckathon #7** organised by Hi! PARIS (IP Paris × HEC Paris).
-> Official Hi!ckathon #7 repository: <ADD LINK TO THE OFFICIAL HI!CKATHON #7 GITHUB REPO>
+
 
 **Live page:** [https://<github-user-or-org>.github.io/<repo-name>/](https://github.com/IanBou/Hi-Paris-Hackathon2026-Team-17/)
 
