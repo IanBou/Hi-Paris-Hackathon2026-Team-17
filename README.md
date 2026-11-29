@@ -14,8 +14,7 @@ without any pretrained model.
 > Built during the **Hi!ckathon #7** organised by Hi! PARIS (IP Paris × HEC Paris).
 
 ## Team
-
-Ian Bourgin — *other members: to complete*
+Ian Bourgin, Nael El Dajani,Étienne Launay de Jesus, Rayan Khlifi, Arsène Nadaud
 
 ## Run the model
 
