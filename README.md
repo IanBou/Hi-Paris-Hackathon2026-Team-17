@@ -28,13 +28,19 @@ pip install -r requirements.txt
 Put the competition files in `data/` (see [`data/README.md`](data/README.md)), then from the repo root:
 
 ```bash
-python src/run_pipeline.py --sample 10000   # ~10,000 speeches, a few seconds
-python src/run_pipeline.py                  # full test set, ~1 minute
+# inference with the saved model (checkpoints/model.joblib), no training, a few seconds
+python src/run_pipeline.py --nrows 10000                       # first 10,000 lines of the test file
+python src/run_pipeline.py --test-file path/to/file.csv --nrows 10000   # any file with the same columns
+python src/run_pipeline.py                                     # full test set
+
+# retrain the model on the training speeches and save the checkpoint (~1 minute)
+python src/run_pipeline.py --retrain --save-checkpoint
 ```
 
-Output: `outputs/final/submission_final.csv` (or `submission_sample.csv`), with columns
-`id, valence_chunks_weighted_mean, arousal_chunks_weighted_mean`. The script also prints the
-stacking weights, the expected score and the score lost when each component is removed.
+Output: `outputs/final/submission_final.csv` (full test set) or `outputs/final/submission_sample.csv`,
+with columns `id, valence_chunks_weighted_mean, arousal_chunks_weighted_mean`. The checkpoint holds the
+two ridge models of component D (with their preprocessing), the stacking weights and the target's
+mean and sd; retraining also prints the expected score and the score lost when each component is removed.
 
 ## How it works
 
@@ -66,6 +72,7 @@ src/
   distill.py        component D (ridge distillation of S)
   lexicon_plus.py   component N (negation)
   stack.py          least-squares weights and ablation
+checkpoints/        saved model (model.joblib)
 report/             scientific paper and White Book (PDF)
 docs/               website (GitHub Pages: Settings > Pages > main, /docs)
 data/               competition files, not committed (see data/README.md)

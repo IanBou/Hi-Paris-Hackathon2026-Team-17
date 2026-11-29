@@ -22,3 +22,7 @@ venv/
 
 # local working files (not submitted)
 _extras/
+
+# the saved model is part of the submission
+!checkpoints/
+!checkpoints/model.joblib

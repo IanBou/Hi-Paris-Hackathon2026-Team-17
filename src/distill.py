@@ -91,10 +91,26 @@ def teacher(train_comps: dict, name: str, short: str, kind: str) -> np.ndarray:
     return standardise(z @ w)
 
 
+def apply_checkpoint(test: pd.DataFrame, store: dict) -> dict[str, np.ndarray]:
+    """D for `test` from saved models (no training): clip inputs, predict, centre, standardise."""
+    X_test = test[store["features"]].clip(lower=store["low"], upper=store["high"], axis=1)
+    source = test["source"].astype(str).to_numpy()
+    year = pd.to_datetime(test["date"], errors="coerce").dt.year.fillna(-1).astype(int).to_numpy()
+    D = {}
+    for name, model in store["models"].items():
+        pred = model.predict(X_test)
+        pred = pred - shrunk_group_mean(pred, np.ones_like(pred), source, year)
+        D[name] = standardise(pred)
+    return D
+
+
 def distil(train: pd.DataFrame, test: pd.DataFrame, train_comps: dict, kind: str = "S",
-           fit_rows: int = 300_000, test_comps: dict | None = None) -> dict[str, np.ndarray]:
+           fit_rows: int = 300_000, test_comps: dict | None = None,
+           store: dict | None = None) -> dict[str, np.ndarray]:
     """Train the ridge on `train` to predict the teacher, predict `test`, centre within
-    parliament x year and standardise. Returns {target column: standardised D}."""
+    parliament x year and standardise. Returns {target column: standardised D}.
+    If `store` is a dict, the fitted models, input list and clip bounds are saved into it
+    (used by run_pipeline.py to write the model checkpoint)."""
     feats = inputs(train)
     rng = np.random.default_rng(SEED)
     fit = rng.choice(len(train), min(fit_rows, len(train)), replace=False)
@@ -103,6 +119,8 @@ def distil(train: pd.DataFrame, test: pd.DataFrame, train_comps: dict, kind: str
     source = test["source"].astype(str).to_numpy()
     year = pd.to_datetime(test["date"], errors="coerce").dt.year.fillna(-1).astype(int).to_numpy()
 
+    if store is not None:
+        store.update({"features": feats, "low": low, "high": high, "models": {}})
     D = {}
     for name, (short, _) in TARGETS.items():
         print(f"\n=== D, {short} (teacher: {kind}, {len(feats)} inputs, {len(fit):,} training rows) ===")
@@ -114,6 +132,8 @@ def distil(train: pd.DataFrame, test: pd.DataFrame, train_comps: dict, kind: str
         if len(holdout) > 1:
             r = np.corrcoef(model.predict(train[feats].iloc[holdout]), y[holdout])[0, 1]
             print(f"  corr(model, teacher) on held-out train speeches: {r:.3f}")
+        if store is not None:
+            store["models"][name] = model
         pred = model.predict(X_test)
         pred = pred - shrunk_group_mean(pred, np.ones_like(pred), source, year)   # centre in group
         D[name] = standardise(pred)
