@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reactions in Parliament</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&display=swap">
+<style>
+/* Layout: left-aligned editorial column, one chart per idea, wide hero on desktop.
+   Palette: cool paper, deep ink, teal (applause), amber (laughter), brick (interruption). */
+:root{
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#12201E; --muted:#56655F; --line:#D5DEDA; --tint:#E7EEEC;
+  --teal:#0F6B66; --amber:#B97A0B; --brick:#B73A45; --accent:#0F6B66;
+  --display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1715; --surface:#152421; --ink:#E7EFEC; --muted:#93A5A0; --line:#2A3B37; --tint:#1A2B28;
+  --teal:#4CC2B8; --amber:#E3A93A; --brick:#E8767F; --accent:#4CC2B8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1715; --surface:#152421; --ink:#E7EFEC; --muted:#93A5A0; --line:#2A3B37; --tint:#1A2B28;
+  --teal:#4CC2B8; --amber:#E3A93A; --brick:#E8767F; --accent:#4CC2B8; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+.eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.4rem 0}
+.top a{color:var(--muted);text-decoration:none;font-size:.9rem}
+.top a:hover{color:var(--ink)}
+.top nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center;padding-block:4rem 4.5rem}
+.hero h1{font-size:clamp(2.2rem,5.2vw,4rem);margin-block:1rem 1.4rem}
+.hero .sub{font-size:1.15rem;color:var(--muted);max-width:34rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:2rem;font-variant-numeric:tabular-nums}
+.facts b{font-family:var(--display);font-size:1.5rem;display:block;line-height:1.1}
+.facts span{font-size:.85rem;color:var(--muted)}
+.heroviz{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1rem .6rem}
+.heroviz .cap{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+section{padding-block:3.5rem;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.7rem,3.4vw,2.4rem);max-width:30rem}
+.lead{margin-top:1rem;max-width:40rem;color:var(--muted);font-size:1.05rem}
+.panel{margin-top:2rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.2rem}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-bottom:1rem}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:.9rem;padding:.45rem .8rem;border:0;background:transparent;color:var(--muted);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.88rem;margin-bottom:.4rem}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.4rem;vertical-align:-.1rem}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--body);fill:var(--muted)}
+.readout{min-height:3.2em;margin-top:.8rem;font-size:.95rem;font-variant-numeric:tabular-nums}
+.insight{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);max-width:42rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;margin-top:2rem}
+.grid2 > *{min-width:0}
+.bars{display:grid;gap:.9rem}
+.row{display:grid;grid-template-columns:minmax(7rem,9.5rem) minmax(0,1fr);gap:.8rem;align-items:center;font-size:.92rem}
+.row .lab small{display:block;color:var(--muted);font-size:.78rem}
+.dual{display:grid;gap:.3rem}
+.track{position:relative;height:.9rem;background:var(--tint);border-radius:2px}
+.track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted);opacity:.6}
+.fill{position:absolute;top:0;bottom:0;border-radius:2px}
+.track.noaxis::before{display:none}
+.track em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-size:.74rem;font-variant-numeric:tabular-nums;color:var(--ink);padding:0 .35rem;white-space:nowrap}
+.key{display:flex;gap:1.2rem;font-size:.82rem;color:var(--muted);margin-bottom:1rem;flex-wrap:wrap}
+.key i{display:inline-block;width:.8rem;height:.35rem;margin-right:.4rem;vertical-align:.15rem;border-radius:1px}
+.note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+.tag{display:inline-block;font-size:.7rem;border:1px solid var(--line);border-radius:3px;padding:0 .35rem;margin-left:.4rem;color:var(--muted);vertical-align:.1rem}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.5rem;margin-top:2rem}
+.steps h3{font-size:1.08rem;margin-bottom:.3rem}
+.steps p{color:var(--muted);font-size:.95rem}
+.use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 2.5rem;margin-top:2rem}
+.use h3{font-size:1.1rem;margin-bottom:.3rem}
+.use p{color:var(--muted);font-size:.97rem}
+.take{margin-top:2.5rem;background:var(--ink);color:var(--bg);border-radius:6px;padding:1.8rem 2rem}
+.take h3{font-size:clamp(1.4rem,2.8vw,2rem);max-width:34rem}
+.take p{margin-top:.8rem;max-width:36rem;opacity:.85;font-size:1rem}
+.limits{margin-top:1.4rem;color:var(--muted);font-size:.92rem;max-width:44rem}
+footer{border-top:1px solid var(--line);padding-top:2rem;color:var(--muted);font-size:.9rem;display:flex;gap:1rem 3rem;flex-wrap:wrap}
+@media (max-width:760px){
+  body{font-size:16px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:2rem;padding-block:2.5rem 3rem}
+  .grid2,.steps,.use{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+  .row{grid-template-columns:minmax(0,1fr)}
+  section{padding-block:2.6rem}
+  .take{padding:1.4rem}
+}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .4s,left .4s}}
+</style>
+
+<style>html{color-scheme:light}</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow">Team 17 · Hi!ckathon #7 · AI &amp; Democracy</span>
+    <nav><a href="#findings">Findings</a><a href="#chambers">Chambers</a><a href="#method">Method</a><a href="#use">Use cases</a></nav>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Parliamentary debate, 1988–2026</div>
+      <h1>Do reactions inflame debate, or just reveal it?</h1>
+      <p class="sub">Applause, laughter and heckling are written into the official transcripts. We scored the emotion of 372,812 speeches to see whether those reactions heat debate up, or only mark moments that were already hot.</p>
+      <div class="facts">
+        <div><b>372,812</b><span>speeches scored</span></div>
+        <div><b>4</b><span>chambers, UK, US, France</span></div>
+        <div><b>0.51 · 0.59</b><span>valence · arousal score</span></div>
+      </div>
+    </div>
+    <div class="heroviz">
+      <div class="legend"><span><i style="background:var(--teal)"></i>Arousal around an applauded speech</span></div>
+      <div class="chart" id="hero-chart"></div>
+      <p class="cap">Speeches before the applause are already above the sitting's average.</p>
+    </div>
+  </header>
+
+  <section id="findings">
+    <div class="eyebrow">Finding 1 and 2</div>
+    <h2>Reactions follow heated debate. They do not seem to start it.</h2>
+    <p class="lead">For each speech with a reaction, we look at the three speeches before it and the three after it in the same sitting, and compare them with the sitting's average. Pick a reaction to see how the curve moves.</p>
+    <div class="panel">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Emotion">
+          <button id="m-arousal" aria-pressed="true">Arousal</button>
+          <button id="m-valence" aria-pressed="false">Valence</button>
+        </div>
+        <div class="seg" role="group" aria-label="Reaction">
+          <button id="k-applause" aria-pressed="true">Applause</button>
+          <button id="k-laughter" aria-pressed="false">Laughter</button>
+          <button id="k-interruption" aria-pressed="false">Interruption</button>
+          <button id="k-all" aria-pressed="false">All three</button>
+        </div>
+      </div>
+      <div class="legend" id="ev-legend"></div>
+      <div class="chart" id="ev-chart"></div>
+      <div class="readout" id="ev-readout" aria-live="polite"></div>
+      <p class="insight" id="ev-insight"></p>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:1.3rem;margin-bottom:.6rem">Reacted speeches are more emotional</h3>
+        <p class="lead" style="margin-top:0;font-size:1rem">Compared with other speeches of the same chamber and year, in standard deviations.</p>
+        <div class="key" style="margin-top:1rem"><span><i style="background:var(--ink)"></i>Arousal</span><span><i style="background:var(--muted)"></i>Valence</span></div>
+        <div class="bars" id="effects"></div>
+        <p class="note">Interruptions counted only when the speech has no applause or laughter.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.3rem;margin-bottom:.6rem">Same words, different recording habits</h3>
+        <p class="lead" style="margin-top:0;font-size:1rem">Share of speeches containing an exclamation mark.</p>
+        <div class="bars" id="excl" style="margin-top:1.4rem"></div>
+        <p class="note">93% of the applause on record comes from the Assemblée nationale. These gaps mostly reflect what each transcript writes down, so rankings of parliaments by emotion would be misleading.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="chambers">
+    <div class="eyebrow">Finding 3</div>
+    <h2>A reaction does not mean the same thing in every chamber</h2>
+    <p class="lead">Interrupted speeches in the Assemblée nationale are clearly more aroused. In the House of Commons they are not more aroused but they are more negative.</p>
+    <div class="panel">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Reaction by chamber">
+          <button id="c-interruption" aria-pressed="true">Interruption</button>
+          <button id="c-applause" aria-pressed="false">Applause</button>
+          <button id="c-laughter" aria-pressed="false">Laughter</button>
+        </div>
+      </div>
+      <div class="key"><span><i style="background:var(--ink)"></i>Arousal</span><span><i style="background:var(--muted)"></i>Valence</span><span>Bars in standard deviations vs same chamber and year</span></div>
+      <div class="bars" id="chamber-bars"></div>
+      <p class="note">Samples under 30 speeches are marked and should be read with care. Fewer than 10 speeches are not shown.</p>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="eyebrow">Method</div>
+    <h2>Measuring emotion without any label</h2>
+    <p class="lead">No speech comes with a human rating. We rebuilt valence (negative to positive) and arousal (calm to agitated) from five components, then learned how much to trust each one from the leaderboard.</p>
+    <div class="grid2">
+      <div>
+        <div class="steps" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+          <div><h3>Own words (R)</h3><p>The emotion of the speech's vocabulary, compared with what is usual in its chamber and period. This carries valence.</p></div>
+          <div><h3>Style (S and D)</h3><p>Exclamations, intensifiers, thanks, hedges. A ridge model then learns to recognise that style from 154 features, with no lexicon, year or chamber. This carries arousal.</p></div>
+          <div><h3>Context (B) and negation (N)</h3><p>The usual tone of a chamber in a given period, and the flip of words such as "not good" that a lexicon would read as positive.</p></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:1.1rem;margin-bottom:.4rem">Score of each part on its own</h3>
+        <div class="key"><span><i style="background:var(--ink)"></i>Arousal</span><span><i style="background:var(--muted)"></i>Valence</span></div>
+        <div class="bars" id="model-bars"></div>
+        <p class="note">Leaderboard concordance (CCC) after rescaling. Combined, the model reaches 0.51 for valence and 0.59 for arousal. The emotion lexicon alone reaches 0.40 and 0.18.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="use">
+    <div class="eyebrow">Who can use this</div>
+    <h2>Measure within a chamber, and test rules before writing them</h2>
+    <div class="use">
+      <div><h3>Journalists</h3><p>Jump straight to the tense or hostile passages of a long debate.</p></div>
+      <div><h3>Researchers</h3><p>Study what triggers reactions, chamber by chamber.</p></div>
+      <div><h3>Parliamentary services</h3><p>If a chamber changes its rules on heckling or applause, compare the tone of debate before and after, in that same chamber.</p></div>
+      <div><h3>Citizens</h3><p>See where debates heat up by chamber and period, without any speaker being labelled.</p></div>
+    </div>
+    <div class="take">
+      <h3>Reactions show where debate is already inflamed. Nothing here shows that they inflame it.</h3>
+      <p>Restricting them would remove a visible signal and leave the cause untouched, and it would also remove laughter and applause, which go with more positive speech.</p>
+    </div>
+    <p class="limits">Limits. These are associations, not causal effects. Reactions are those recorded by each transcript. Speaking order is inferred from speech ids, on the 30% of each sitting that makes up the test set. Lexicon features were computed on English translations of the French speeches.</p>
+  </section>
+
+  <footer>
+    <div><b>Team 17</b><br>Ian Bourgin, Nael El Dajani, Étienne Launay de Jesus, Rayan Khlifi, Arsène Nadaud</div>
+    <div>Hi!ckathon #7, Hi! PARIS<br>Theme: AI &amp; Democracy</div>
+  </footer>
+</div>
+
+<script>
+const D = {"event": {"applause": {"valence": {"mean": [-0.008, -0.054, 0.013, 0.099, 0.063, 0.06, 0.031], "lo": [-0.095, -0.137, -0.072, 0.05, -0.02, -0.027, -0.05], "hi": [0.079, 0.028, 0.097, 0.148, 0.146, 0.147, 0.112]}, "arousal": {"mean": [0.154, 0.182, 0.232, 0.409, 0.218, 0.184, 0.2], "lo": [0.055, 0.089, 0.14, 0.344, 0.126, 0.09, 0.107], "hi": [0.254, 0.275, 0.324, 0.474, 0.31, 0.278, 0.293]}}, "laughter": {"valence": {"mean": [-0.024, -0.078, 0.056, 0.407, 0.032, 0.126, -0.189], "lo": [-0.221, -0.258, -0.119, 0.265, -0.128, -0.044, -0.38], "hi": [0.174, 0.102, 0.231, 0.549, 0.192, 0.295, 0.002]}, "arousal": {"mean": [-0.063, 0.195, -0.026, 0.581, 0.103, 0.072, -0.111], "lo": [-0.264, -0.033, -0.219, 0.416, -0.093, -0.132, -0.314], "hi": [0.138, 0.424, 0.168, 0.746, 0.299, 0.276, 0.091]}}, "interruption": {"valence": {"mean": [0.001, 0.057, 0.113, -0.109, -0.041, -0.079, -0.01], "lo": [-0.105, -0.049, 0.008, -0.17, -0.137, -0.178, -0.115], "hi": [0.108, 0.162, 0.217, -0.049, 0.055, 0.02, 0.095]}, "arousal": {"mean": [0.059, 0.062, 0.108, 0.267, 0.032, -0.057, 0.06], "lo": [-0.056, -0.05, -0.004, 0.176, -0.074, -0.166, -0.051], "hi": [0.173, 0.174, 0.22, 0.357, 0.139, 0.052, 0.172]}}}, "effects": {"applause": {"n": 892, "valence": 0.14, "arousal": 0.52}, "laughter": {"n": 158, "valence": 0.39, "arousal": 0.63}, "interruption": {"n": 466, "valence": -0.12, "arousal": 0.32}}, "chambers": {"French Assemblee nationale": {"applause": {"n": 831, "valence": 0.12, "arousal": 0.53}, "laughter": {"n": 119, "valence": 0.33, "arousal": 0.78}, "interruption": {"n": 251, "valence": -0.16, "arousal": 0.45}, "excl_rate": 27.3}, "French Senat": {"applause": {"n": 19, "valence": 0.59, "arousal": 0.48}, "laughter": {"n": 3, "valence": null, "arousal": null}, "interruption": {"n": 102, "valence": -0.03, "arousal": 0.22}, "excl_rate": 29.1}, "UK House of Commons": {"applause": {"n": 11, "valence": 0.03, "arousal": 0.03}, "laughter": {"n": 11, "valence": 0.35, "arousal": 0.13}, "interruption": {"n": 80, "valence": -0.17, "arousal": 0.02}, "excl_rate": 0.4}, "US Congress": {"applause": {"n": 31, "valence": 0.41, "arousal": 0.27}, "laughter": {"n": 25, "valence": 0.79, "arousal": 0.2}, "interruption": {"n": 33, "valence": -0.05, "arousal": 0.33}, "excl_rate": 0.2}}};
+const OFF=[-3,-2,-1,0,1,2,3];
+const COL={applause:'var(--teal)',laughter:'var(--amber)',interruption:'var(--brick)'};
+const NAME={applause:'Applause',laughter:'Laughter',interruption:'Interruption'};
+const fmt=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+function drawEvents(host,metric,kinds,o){
+  o=o||{};host.innerHTML='';
+  const W=Math.max(260,host.clientWidth),mini=!!o.mini;
+  const H=mini?Math.round(W*.62):(W<520?300:380);
+  const m=mini?{l:30,r:8,t:10,b:26}:{l:W<520?40:50,r:12,t:12,b:W<520?40:46};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.label||'Emotion around a reaction'},host);
+  let lo=1e9,hi=-1e9;
+  kinds.forEach(k=>{const d=D.event[k][metric];d.lo.forEach(v=>lo=Math.min(lo,v));d.hi.forEach(v=>hi=Math.max(hi,v))});
+  lo=Math.min(lo,0);hi=Math.max(hi,0);
+  const step=mini?0.3:0.2;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const X=i=>m.l+(W-m.l-m.r)*i/6, Y=v=>H-m.b-(H-m.t-m.b)*(v-lo)/(hi-lo);
+  const fs=mini?11:(W<520?11:12.5);
+  for(let v=lo;v<=hi+1e-9;v+=step){
+    el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),style:'stroke:var(--line)','stroke-width':Math.abs(v)<1e-9?0:1},svg);
+    const t=el('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end','font-size':fs},svg);t.textContent=(Math.abs(v)<1e-9?'0':(v>0?'+':'−')+Math.abs(v).toFixed(1));
+  }
+  el('line',{x1:m.l,x2:W-m.r,y1:Y(0),y2:Y(0),style:'stroke:var(--muted)','stroke-dasharray':'4 4','stroke-width':1},svg);
+  el('line',{x1:X(3),x2:X(3),y1:m.t,y2:H-m.b,style:'stroke:var(--line)','stroke-width':1.5},svg);
+  OFF.forEach((n,i)=>{
+    const t=el('text',{x:X(i),y:H-m.b+(mini?16:20),'text-anchor':'middle','font-size':fs},svg);
+    t.textContent=n===0?(mini?'speech':(W<520?'reacted':'reacted speech')):(n>0?'+'+n:'−'+Math.abs(n));
+  });
+  if(!mini){const t=el('text',{x:0,y:0,'font-size':fs,transform:`translate(12,${(m.t+H-m.b)/2}) rotate(-90)`,'text-anchor':'middle'},svg);t.textContent='sd vs sitting average'}
+  kinds.forEach(k=>{
+    const d=D.event[k][metric],c=COL[k];
+    let band='M'+OFF.map((_,i)=>X(i)+','+Y(d.hi[i])).join('L')+'L'+OFF.map((_,i)=>X(6-i)+','+Y(d.lo[6-i])).join('L')+'Z';
+    el('path',{d:band,style:`fill:${c};opacity:.14`},svg);
+    el('path',{d:'M'+d.mean.map((v,i)=>X(i)+','+Y(v)).join('L'),style:`fill:none;stroke:${c}`,'stroke-width':mini?2.2:2.6,'stroke-linejoin':'round'},svg);
+    d.mean.forEach((v,i)=>el('circle',{cx:X(i),cy:Y(v),r:mini?3.2:4.2,style:`fill:${c}`},svg));
+  });
+  if(o.readout){
+    const g=el('line',{x1:0,x2:0,y1:m.t,y2:H-m.b,style:'stroke:var(--ink)','stroke-width':1,opacity:0},svg);
+    const rect=el('rect',{x:m.l-10,y:m.t,width:W-m.l-m.r+20,height:H-m.t-m.b,fill:'transparent',style:'cursor:crosshair'},svg);
+    const show=ev=>{
+      const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*(W/r.width);
+      const i=Math.max(0,Math.min(6,Math.round((px-m.l)/((W-m.l-m.r)/6))));
+      g.setAttribute('x1',X(i));g.setAttribute('x2',X(i));g.setAttribute('opacity',.35);
+      const lab=OFF[i]===0?'The reacted speech':(OFF[i]<0?Math.abs(OFF[i])+' speech'+(Math.abs(OFF[i])>1?'es':'')+' before':OFF[i]+' speech'+(OFF[i]>1?'es':'')+' after');
+      o.readout(lab+': '+kinds.map(k=>NAME[k].toLowerCase()+' '+fmt(D.event[k][metric].mean[i])).join(', '));
+    };
+    rect.addEventListener('pointermove',show);rect.addEventListener('pointerdown',show);
+    rect.addEventListener('pointerleave',()=>{g.setAttribute('opacity',0);o.readout(o.idle)});
+  }
+}
+
+const INSIGHT={
+ arousal:{
+  applause:"The three speeches before an applauded one are already about 0.2 above the sitting's average, and the three after it stay there. Applause comes in the middle of a heated stretch.",
+  laughter:"Laughter is a spike. The speech that draws it is far above average and the speeches around it are close to normal.",
+  interruption:"Interrupted speeches are more aroused than usual, but the effect is limited to that speech.",
+  all:"Applause sits inside a heated stretch. Laughter and interruptions are isolated peaks."},
+ valence:{
+  applause:"Valence hardly moves around applause. It stays close to the sitting's average on both sides.",
+  laughter:"Laughter goes with a clear lift in valence on the speech that draws it, and nothing lasting around it.",
+  interruption:"Interrupted speeches are more negative than usual, with no lasting change around them.",
+  all:"Only laughter lifts valence on the speech itself. Interrupted speeches turn more negative."}
+};
+let metric='arousal',kind='applause';
+const evHost=document.getElementById('ev-chart'),evRead=document.getElementById('ev-readout');
+function idleText(){return 'Move over the chart to read each point.'}
+function renderEvents(){
+  const kinds=kind==='all'?['applause','laughter','interruption']:[kind];
+  document.getElementById('ev-legend').innerHTML=kinds.map(k=>`<span><i style="background:${COL[k]}"></i>${NAME[k]} (${D.effects[k].n.toLocaleString('en')})</span>`).join('');
+  const idle=idleText();evRead.textContent=idle;
+  drawEvents(evHost,metric,kinds,{readout:t=>evRead.textContent=t,idle:idle,label:metric+' around '+kind});
+  document.getElementById('ev-insight').textContent=INSIGHT[metric][kind];
+  ['arousal','valence'].forEach(m=>document.getElementById('m-'+m).setAttribute('aria-pressed',m===metric));
+  ['applause','laughter','interruption','all'].forEach(k=>document.getElementById('k-'+k).setAttribute('aria-pressed',k===kind));
+}
+['arousal','valence'].forEach(m=>document.getElementById('m-'+m).onclick=()=>{metric=m;renderEvents()});
+['applause','laughter','interruption','all'].forEach(k=>document.getElementById('k-'+k).onclick=()=>{kind=k;renderEvents()});
+
+/* diverging bars: label, sub, [arousal, valence], scale */
+function divRows(host,rows,scale){
+  host.innerHTML=rows.map(r=>{
+    const bars=r.vals.map((v,i)=>{
+      if(v===null) return `<div class="track"><em style="left:.4rem;color:var(--muted)">not enough speeches</em></div>`;
+      const w=Math.min(50,Math.abs(v)/scale*50),left=v>=0?50:50-w;
+      const col=i===0?'var(--ink)':'var(--muted)';
+      const lab=`<em style="${v>=0?`left:calc(${50+w}% + 2px)`:`right:calc(${50+w}% + 2px)`}">${fmt(v)}</em>`;
+      return `<div class="track"><div class="fill" style="left:${left}%;width:${w}%;background:${col}"></div>${lab}</div>`;
+    }).join('');
+    return `<div class="row"><div class="lab">${r.label}${r.tag?`<span class="tag">${r.tag}</span>`:''}<small>${r.sub||''}</small></div><div class="dual">${bars}</div></div>`;
+  }).join('');
+}
+function renderEffects(){
+  divRows(document.getElementById('effects'),['laughter','applause','interruption'].map(k=>({label:NAME[k],sub:D.effects[k].n.toLocaleString('en')+' speeches',vals:[D.effects[k].arousal,D.effects[k].valence]})),0.8);
+}
+let ck='interruption';
+const CH={ 'French Assemblee nationale':'Assemblée nationale','French Senat':'Sénat','UK House of Commons':'House of Commons','US Congress':'US Congress'};
+function renderChambers(){
+  const rows=Object.keys(CH).map(p=>{const d=D.chambers[p][ck];return {label:CH[p],sub:d.n+' speeches',tag:d.n>=10&&d.n<30?'small sample':'',vals:d.n>=10?[d.arousal,d.valence]:[null,null]}});
+  divRows(document.getElementById('chamber-bars'),rows,0.9);
+  ['interruption','applause','laughter'].forEach(k=>document.getElementById('c-'+k).setAttribute('aria-pressed',k===ck));
+}
+['interruption','applause','laughter'].forEach(k=>document.getElementById('c-'+k).onclick=()=>{ck=k;renderChambers()});
+
+function renderExcl(){
+  const host=document.getElementById('excl');
+  host.innerHTML=Object.keys(CH).map(p=>{const v=D.chambers[p].excl_rate;return `<div class="row"><div class="lab">${CH[p]}</div><div class="track" style="background:var(--tint)"><div class="fill" style="left:0;width:${v/40*100}%;background:var(--teal)"></div><em style="left:calc(${Math.max(v/40*100,0)}% + 2px)">${v.toFixed(1)}%</em></div></div>`}).join('');
+  host.querySelectorAll('.track').forEach(t=>t.style.setProperty('--z','0'));
+  host.querySelectorAll('.track').forEach(t=>t.classList.add('noaxis'));
+}
+function renderModel(){
+  const rows=[['Own words (R)',.17,.42],['Style (S)',.46,.31],['Learned style (D)',.59,.26],['Negation (N)',.06,.11],['Context (B)',.03,-.07],['Combined model',.59,.51]].map(r=>({label:r[0],vals:[r[1],r[2]]}));
+  divRows(document.getElementById('model-bars'),rows,0.7);
+}
+function renderAll(){
+  renderEvents();renderEffects();renderChambers();renderExcl();renderModel();
+  drawEvents(document.getElementById('hero-chart'),'arousal',['applause'],{mini:true,label:'Arousal around applause'});
+}
+renderAll();
+let rt;if(window.ResizeObserver){let w0=document.documentElement.clientWidth;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=document.documentElement.clientWidth;if(w!==w0){w0=w;renderEvents();drawEvents(document.getElementById('hero-chart'),'arousal',['applause'],{mini:true})}},120)}).observe(document.documentElement)}
+</script>
+
+</body></html>

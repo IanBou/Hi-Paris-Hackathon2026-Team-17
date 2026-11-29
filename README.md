@@ -7,14 +7,15 @@ without any pretrained model.
 
 **Leaderboard (Lin's CCC): 0.51 valence / 0.59 arousal**, against 0.40 / 0.18 for the emotion lexicon alone.
 
-- **Website:** https://ianbou.github.io/Hi-Paris-Hackathon2026-Team-17/
+- **Website:** https://ianbou.github.io/Hi-Paris-Hackathon2026-Team-17/ (source: [`docs/index.html`](docs/index.html))
 - **Scientific paper:** [`report/Team17_Paper.pdf`](report/Team17_Paper.pdf)
 - **White Book:** [`report/Team17_WhiteBook.pdf`](report/Team17_WhiteBook.pdf)
 
 > Built during the **Hi!ckathon #7** organised by Hi! PARIS (IP Paris × HEC Paris).
 
 ## Team
-Ian Bourgin, Nael El Dajani,Étienne Launay de Jesus, Rayan Khlifi, Arsène Nadaud
+
+Ian Bourgin, Nael El Dajani, Étienne Launay de Jesus, Rayan Khlifi, Arsène Nadaud
 
 ## Run the model
 
@@ -66,6 +67,7 @@ src/
   lexicon_plus.py   component N (negation)
   stack.py          least-squares weights and ablation
 report/             scientific paper and White Book (PDF)
+docs/               website (GitHub Pages: Settings > Pages > main, /docs)
 data/               competition files, not committed (see data/README.md)
 requirements.txt
 ```
